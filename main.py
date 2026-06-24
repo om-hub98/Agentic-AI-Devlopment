@@ -50,7 +50,6 @@ llm_openrouter = ChatOpenRouter(
 agent = create_agent(
     model=model,
     tools=[get_weather, sum_tool],
-    #checkpointer=InMemorySaver(),
     system_prompt="You are a helpful assistant that provides information."
 )
 
@@ -86,13 +85,6 @@ def main():
             print(f"Usage Metadata: {msg.usage_metadata}")
         # content = getattr(msg, 'content', msg.get('content'))
         # metadata = getattr(msg, 'usage_metadata', msg.get('usage_metadata'))
-
-
-    '''
-    print("Agent response:", result["messages"][-1].content)
-    print("******Usage Statistics : *****")
-    print("Total Tokens Used:", result["usage"]["total_tokens"])
-    '''
 
 
 
